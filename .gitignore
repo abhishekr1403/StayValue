@@ -2,6 +2,7 @@
 # Python cache
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
 #ML FLow
 mlflow.db
@@ -16,9 +17,10 @@ venv/
 .venv/
 env/
 
-# Conda and environment files
+# Environment variables
 .env
 .env.*
+!.env.example
 
 # Raw and processed datasets
 data/raw/*
@@ -43,3 +45,14 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Test cache
+.pytest_cache/
+
+
+# Frontend dependencies
+node_modules/
+
+# Python package metadata
+*.egg-info/
+
