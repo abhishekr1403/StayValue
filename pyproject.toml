@@ -19,6 +19,11 @@ dependencies = [
 dev = [
     "pytest==9.2.0",
     "httpx==0.29.0",
+    "mlflow==3.18.0",
+    "notebook>=7.6.6",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "seaborn>=0.13.2",
 ]
 
 [tool.pytest.ini_options]
