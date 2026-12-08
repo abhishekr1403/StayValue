@@ -1,0 +1,26 @@
+
+[project]
+name = "stayvalue"
+version = "0.1.0"
+description = "London accommodation price estimation application"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "python-dotenv==1.2.4",
+    "fastapi==0.165.0",
+    "uvicorn==0.40.0",
+    "numpy==2.4.6",
+    "pandas==3.0.3",
+    "scipy==1.18.0",
+    "scikit-learn==1.9.0",
+    "joblib==1.5.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "httpx==0.29.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["backend/tests"]
