@@ -2,45 +2,41 @@
 
 
 
-\*\*Machine Learning-Based Accommodation Price Estimation for London\*\*
+\*\*StayValue\*\* is a machine learning-powered accommodation price estimation application focused on London, UK.
 
 
 
-StayValue is a machine learning web application designed to help travelers evaluate accommodation prices and help property hosts estimate suitable nightly prices in London.
+It helps travellers compare an accommodation's advertised nightly price with an estimated market price. It also helps hosts estimate a suitable nightly listing price based on property characteristics.
 
 
 
-\## Project Overview
+The project uses classical machine learning and a FastAPI backend.
 
 
 
-StayValue has two main user journeys:
+\## Features
 
 
 
-\- \*\*Traveler mode:\*\* Compare an advertised accommodation price against an estimated market price.
+\### Traveller
 
-\- \*\*Host mode:\*\* Estimate a suitable nightly accommodation price based on property characteristics.
+\- Enter accommodation details and an advertised nightly price.
 
+\- Get an estimated nightly price.
 
+\- Compare the advertised price against the model estimate.
 
-Both experiences will use a shared machine learning regression pipeline.
-
-
-
-\## Project Scope
+\- See whether the advertised price is below, around, or above the estimated price.
 
 
 
-\- Initial market: London, United Kingdom
+\### Host
 
-\- Currency: GBP (£)
+\- Enter property characteristics.
 
-\- Initial accommodation categories: Entire homes/apartments and private rooms
+\- Receive an estimated nightly listing price.
 
-\- Primary task: Regression-based accommodation price estimation
-
-\- Application: Public-facing web application
+\- View an empirical prediction interval to understand the uncertainty around the estimate.
 
 
 
@@ -48,85 +44,595 @@ Both experiences will use a shared machine learning regression pipeline.
 
 
 
-\- Python
+| Area | Technologies |
 
-\- Pandas and NumPy
+|---|---|
 
-\- Matplotlib and Seaborn
+| Programming language | Python 3.12 |
 
-\- Scikit-learn
+| Machine learning | Scikit-learn, NumPy, Pandas, SciPy |
 
-\- FastAPI
+| Backend | FastAPI, Uvicorn |
 
-\- React
+| Model persistence | Joblib |
 
-\- Tailwind CSS
+| Experiment tracking | MLflow |
 
+| Testing | Pytest, HTTPX |
 
+| Dependency management | uv |
 
-The final technology choices may be refined during implementation.
+| Frontend | Planned |
 
-
-
-\## Data Source
-
-
-
-The initial dataset is sourced from \[Inside Airbnb](https://insideairbnb.com/get-the-data/).
+| Containerization | Planned |
 
 
 
-The dataset will be audited and validated before being used for model development. Its applicable licence and attribution requirements will be documented in the project.
+\## Project Structure
 
 
 
-\## Project Status
+```text
+
+StayValue/
+
+│
+
+├── backend/
+
+│   ├── app/
+
+│   │   ├── routes/
+
+│   │   │   └── predictions.py
+
+│   │   ├── services/
+
+│   │   │   └── predictor.py
+
+│   │   ├── \_\_init\_\_.py
+
+│   │   ├── config.py
+
+│   │   ├── main.py
+
+│   │   └── schemas.py
+
+│   │
+
+│   └── tests/
+
+│       └── test\_api.py
+
+│
+
+├── data/
+
+│   ├── raw/
+
+│   └── processed/
+
+│
+
+├── docs/
+
+├── frontend/
+
+├── models/
+
+│   ├── stayvalue\_price\_model.joblib
+
+│   └── price\_interval\_calibration.csv
+
+│
+
+├── notebooks/
+
+├── reports/
+
+├── src/
+
+│
+
+├── .env
+
+├── .gitignore
+
+├── mlflow.db
+
+├── pyproject.toml
+
+├── uv.lock
+
+└── README.md
+
+```
 
 
 
-\*\*Currently in development.\*\*
+\*Note: Local datasets, environment files, virtual environments, and MLflow tracking files are not intended to be committed to Git.\*
 
 
 
-The initial focus is project setup, dataset auditing, and validation of a suitable price target. Model development will begin after the data quality and target suitability have been established.
+\## Getting Started
 
 
 
-\## Planned Workflow
+\### 1. Prerequisites
 
 
 
-1\. Project setup and organisation
-
-2\. Dataset understanding and audit
-
-3\. Data cleaning and preparation
-
-4\. Exploratory data analysis
-
-5\. Feature engineering and preprocessing
-
-6\. Regression model development
-
-7\. Model evaluation and interpretation
-
-8\. Web application development
-
-9\. Deployment and documentation
+Install the following:
 
 
 
-\## Important Note
+\- Python 3.12
+
+\- Git
+
+\- uv
 
 
 
-StayValue will provide estimates based on historical listing data. Predictions are not guaranteed booking prices, actual transaction prices, host revenue, or occupancy forecasts.
+Official uv installation instructions: https://docs.astral.sh/uv/getting-started/installation/
 
 
 
-\---
+Verify the installations:
 
 
 
-\*This project is an independent learning and portfolio project and is not affiliated with or endorsed by Airbnb or Inside Airbnb.\*
+```cmd
+
+python --version
+
+uv --version
+
+git --version
+
+```
+
+
+
+\### 2. Clone the Repository
+
+
+
+```cmd
+
+git clone https://github.com/abhishekr1403/StayValue.git
+
+cd StayValue
+
+```
+
+
+
+\### 3. Install Project Dependencies
+
+
+
+The project uses \*\*uv\*\* for dependency management. The `pyproject.toml` file defines the dependencies, while `uv.lock` records the resolved versions.
+
+
+
+Run:
+
+
+
+```cmd
+
+uv sync
+
+```
+
+
+
+This creates the project's virtual environment (`.venv`) and installs the required dependencies, including development dependencies.
+
+
+
+\### 4. Verify the Environment
+
+
+
+```cmd
+
+uv run python --version
+
+uv run pytest -v
+
+```
+
+
+
+The Python environment should use Python 3.12.
+
+
+
+\## Running the Backend
+
+
+
+The backend is built using FastAPI.
+
+
+
+\### 1. Start the Development Server
+
+
+
+From the project root directory, run:
+
+
+
+```cmd
+
+uv run uvicorn app.main:app --app-dir backend --reload
+
+```
+
+
+
+The backend will be available at:
+
+
+
+```text
+
+http://127.0.0.1:8000
+
+```
+
+
+
+\### 2. API Documentation
+
+
+
+FastAPI automatically generates interactive API documentation.
+
+
+
+Open:
+
+
+
+\- Swagger UI: http://127.0.0.1:8000/docs
+
+\- ReDoc: http://127.0.0.1:8000/redoc
+
+
+
+\### 3. Available API Endpoints
+
+
+
+| Method | Endpoint | Description |
+
+|---|---|---|
+
+| GET | `/` | Root endpoint |
+
+| GET | `/health` | Health check |
+
+| POST | `/api/v1/predictions/traveler` | Traveller price comparison |
+
+| POST | `/api/v1/predictions/host` | Host nightly price estimation |
+
+
+
+The prediction endpoints accept property information and return model-generated estimates.
+
+
+
+\### 4. Run Backend Tests
+
+
+
+From the project root:
+
+
+
+```cmd
+
+uv run pytest -v
+
+```
+
+
+
+The tests cover the backend API endpoints and prediction functionality.
+
+
+
+\## Machine Learning
+
+
+
+StayValue uses a regression pipeline to estimate accommodation nightly prices.
+
+
+
+The model uses property characteristics such as:
+
+
+
+\- London neighbourhood
+
+\- Room type
+
+\- Property type
+
+\- Accommodates
+
+\- Bedrooms
+
+\- Beds
+
+\- Bathroom count
+
+
+
+Preprocessing is integrated into the machine learning pipeline, including numerical imputation and categorical encoding.
+
+
+
+The selected model is a Gradient Boosting regression pipeline trained using a log-transformed target.
+
+
+
+\### Model Evaluation
+
+
+
+Final test-set results:
+
+
+
+| Metric | Result |
+
+|---|---:|
+
+| MAE | £77.56 |
+
+| RMSE | £189.19 |
+
+| R² | 0.407 |
+
+
+
+The model estimates advertised nightly listing prices. Predictions are estimates and should not be interpreted as guaranteed booking prices or host revenue.
+
+
+
+\### Prediction Intervals
+
+
+
+StayValue also provides empirical prediction intervals using segmented out-of-fold residual calibration.
+
+
+
+These intervals communicate uncertainty around an estimate. They are not guaranteed price ranges.
+
+
+
+\## MLflow Experiment Tracking
+
+
+
+MLflow is used to track machine learning experiments and model development.
+
+
+
+The experiment is named:
+
+
+
+```text
+
+StayValue\_Model\_Development
+
+```
+
+
+
+The tracking database is:
+
+
+
+```text
+
+mlflow.db
+
+```
+
+
+
+To launch the MLflow interface:
+
+
+
+```cmd
+
+uv run mlflow ui --backend-store-uri sqlite:///mlflow.db
+
+```
+
+
+
+Open:
+
+
+
+```text
+
+http://127.0.0.1:5000
+
+```
+
+
+
+Stop the MLflow interface with `Ctrl + C`.
+
+
+
+\## Dependency Management with uv
+
+
+
+Use the following commands when managing project dependencies.
+
+
+
+\*\*Install dependencies from the lockfile:\*\*
+
+
+
+```cmd
+
+uv sync
+
+```
+
+
+
+\*\*Add a production dependency:\*\*
+
+
+
+```cmd
+
+uv add package-name
+
+```
+
+
+
+\*\*Add a development dependency:\*\*
+
+
+
+```cmd
+
+uv add --dev package-name
+
+```
+
+
+
+\*\*Remove a dependency:\*\*
+
+
+
+```cmd
+
+uv remove package-name
+
+```
+
+
+
+\*\*Update the lockfile:\*\*
+
+
+
+```cmd
+
+uv lock
+
+```
+
+
+
+\*\*Verify the lockfile:\*\*
+
+
+
+```cmd
+
+uv lock --check
+
+```
+
+
+
+Use `uv run` to execute Python scripts and project commands inside the project's virtual environment.
+
+
+
+\## Dataset
+
+
+
+The project uses London accommodation listing data from Inside Airbnb.
+
+
+
+Dataset source: https://insideairbnb.com/get-the-data/
+
+
+
+The dataset is used for machine learning development and model evaluation.
+
+
+
+The project does not redistribute the original raw dataset. Refer to Inside Airbnb's data terms and attribution requirements when using or sharing the data.
+
+
+
+\## Development Status
+
+
+
+\- \[x] Project setup and dependency management
+
+\- \[x] Dataset audit
+
+\- \[x] Data cleaning and preparation
+
+\- \[x] Exploratory data analysis
+
+\- \[x] Feature engineering and preprocessing
+
+\- \[x] Model development and MLflow integration
+
+\- \[x] Model evaluation and management
+
+\- \[x] FastAPI backend development and testing
+
+\- \[ ] Frontend development
+
+\- \[ ] Docker containerization
+
+\- \[ ] Deployment and documentation
+
+
+
+\## Future Work
+
+
+
+\- Develop the frontend interface.
+
+\- Integrate the frontend with the FastAPI backend.
+
+\- Containerize the application using Docker.
+
+\- Deploy the application.
+
+
+
+\## License and Data Attribution
+
+
+
+This project is developed for portfolio and educational purposes.
+
+
+
+The accommodation dataset is sourced from Inside Airbnb. Please refer to the original source for its licensing and attribution requirements.
+
+
 
