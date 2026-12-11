@@ -12,7 +12,7 @@ import ThemeToggle from "../components/ThemeToggle";
 import Footer from "../components/Footer";
 import { BlurFade } from "../components/ui/blur-fade";
 
-const API_URL = "http://127.0.0.1:8000/api/v1/predictions/host";
+const API_URL = `${import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000"}/api/v1/predictions/host`;
 
 const neighbourhoods = [
   "Barking and Dagenham", "Barnet", "Bexley", "Brent", "Bromley",

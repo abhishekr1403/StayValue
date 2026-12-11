@@ -1,0 +1,30 @@
+# Version control
+.git
+.gitignore
+
+# Python environments and cache
+.venv/
+venv/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+
+# Environment variables
+**/.env
+**/.env.*
+
+# Datasets and development resources
+data/
+notebooks/
+reports/
+docs/
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Frontend
+frontend/
+
+# IDE configuration
+.idea/
+.vscode/
